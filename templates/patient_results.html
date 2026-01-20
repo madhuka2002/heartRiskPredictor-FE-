@@ -1,0 +1,155 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risk Result</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+         :root {
+            --red: #ff4d6d;
+            --green: #5ad678;
+            --blue: #3dbbff;
+            --dark-blue: #0b1f3a;
+            --glass: rgba(255, 255, 255, 0.12);
+            --border: rgba(255, 255, 255, 0.25);
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Space Grotesk', sans-serif;
+            color: #f5f8ff;
+            background: radial-gradient(circle at 20% 20%, rgba(255, 77, 109, 0.28), transparent 30%), radial-gradient(circle at 78% 18%, rgba(61, 187, 255, 0.22), transparent 34%), linear-gradient(140deg, #061225, #0b1f3a 55%, #041020);
+            overflow: hidden;
+        }
+        
+        .page {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 48px 16px;
+        }
+        
+        .card {
+            width: min(540px, 96vw);
+            background: var(--glass);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(18px);
+            box-shadow: 0 20px 80px rgba(0, 0, 0, 0.55);
+            border-radius: 24px;
+            padding: 28px 28px 32px;
+        }
+        
+        .title {
+            font-size: 30px;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            margin: 0 0 6px;
+        }
+        
+        .subtitle {
+            margin: 0 0 18px;
+            color: #d9e3ff;
+        }
+        
+        .stat {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 18px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            background: rgba(0, 0, 0, 0.25);
+            margin-bottom: 12px;
+        }
+        
+        .label {
+            color: #e6eeff;
+            font-weight: 500;
+        }
+        
+        .value {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--blue);
+        }
+        
+        .risk-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: linear-gradient(120deg, var(--green), var(--blue));
+            color: #041020;
+            font-weight: 700;
+            margin: 6px 0 12px;
+        }
+        
+        .actions {
+            margin-top: 18px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 12px 16px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            background: rgba(0, 0, 0, 0.28);
+            color: #f5f8ff;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            border-color: var(--blue);
+            box-shadow: 0 10px 30px rgba(61, 187, 255, 0.25);
+        }
+        
+        @media (max-width: 540px) {
+            .card {
+                padding: 22px 18px;
+                border-radius: 18px;
+            }
+            .title {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+        <div class="card">
+            <div class="title">Risk Projection</div>
+            <p class="subtitle">Glass panel with vivid red/green/blue tones—your submitted details are below.</p>
+
+            <div class="stat">
+                <span class="label">Name</span>
+                <span class="value">{{result.name}}</span>
+            </div>
+            <div class="risk-badge">Estimated Risk: {{result.risk}}%</div>
+
+            <div class="actions">
+                <a class="btn" href="/">← Back to form</a>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

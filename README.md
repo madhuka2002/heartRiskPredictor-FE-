@@ -3,8 +3,7 @@
 This repository contains a **machine learning–based regression model** for predicting **cardiovascular disease risk** using patient health metrics.  
 The model is built using **supervised learning**, advanced **feature engineering**, and achieves a strong predictive performance with an **R² score of 0.88**.
 
-> ⚠️ This repository currently contains **only the machine learning model and preprocessing logic**.  
-Application layers such as Flask or web interfaces are intentionally excluded.
+> ✅ This repository includes **machine learning model**, **preprocessing logic**, and a **Flask web application** for interactive predictions.
 
 ---
 
@@ -178,6 +177,61 @@ To retrain the model correctly:
 
 This project is developed **for educational and research purposes only**.
 It must **not** be used as a replacement for professional medical advice or diagnosis.
+
+---
+
+## 🌐 Flask Web Application
+
+A Flask web application is included for interactive cardiovascular risk predictions.
+
+### Features:
+- **Home Page** (`/`) – Welcome interface
+- **Page 1** (`/page1`) – Information page
+- **Patient Prediction Page** (`/page2`) – Interactive form for entering patient health metrics and receiving risk predictions
+
+### Templates:
+- `patient_details.html` – Patient information input form
+- `patient_results.html` – Results display page
+- `test01.html` – Test template
+
+### Running the Flask App:
+```bash
+python flask001.py
+```
+The app will start on `http://localhost:5000/` in debug mode.
+
+---
+
+## 📦 Project Files
+
+| File | Purpose |
+|------|---------|
+| `heart-risk-predictor.py` | Main ML model and preprocessing pipeline |
+| `flask001.py` | Flask web application |
+| `cardio_dataset.csv` | Processed dataset |
+| `cardio_dataset-original.csv` | Original unprocessed dataset |
+| `heart_risk_regression.sav` | Trained regression model (serialized) |
+| `heartRiskRegModel.sav` | Alternative model serialization |
+| `model_poly.sav` | Polynomial feature model |
+| `model_qntl_data.sav` | QuantileTransformer for features |
+| `model_qntl_target.sav` | QuantileTransformer for target variable |
+| `requirements.txt` | Python dependencies |
+| `templates/` | HTML templates for Flask app |
+
+---
+
+## 📋 Requirements
+
+Install dependencies using:
+```bash
+pip install -r requirements.txt
+```
+
+**Required Packages:**
+- `flask` – Web framework
+- `numpy` – Numerical computing
+- `scikit-learn` – Machine learning library
+- `joblib` – Model serialization
 
 ---
 
